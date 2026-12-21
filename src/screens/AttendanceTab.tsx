@@ -1,3 +1,4 @@
+import { PermitLink } from "./PermitSheet";
 import { useMemo, useState } from "react";
 import { api, type Attendance } from "../api";
 import { IoEnterOutline, IoExitOutline, IoRefresh } from "react-icons/io5";
@@ -26,7 +27,7 @@ function Dial({ minutes, label }: { minutes: number; label: string }) {
   );
 }
 
-export function AttendanceTab({ me, now, onRefresh }: { me: Me; now: number; onRefresh: () => Promise<boolean> }) {
+export function AttendanceTab({ me, now, onRefresh, onPermit }: { me: Me; now: number; onRefresh: () => Promise<boolean>; onPermit: (a: Attendance) => void }) {
   const { t } = useLang();
   const [spinning, setSpinning] = useState(false);
   // "Load older": pages behind the 30 newest days, kept here (a refresh starts over).
@@ -126,6 +127,7 @@ export function AttendanceTab({ me, now, onRefresh }: { me: Me; now: number; onR
                   </div>
                   <time>{a.checkOutAt ? fmtTime(a.checkOutAt) : "—"}</time>
                 </div>
+                <PermitLink a={a} onOpen={onPermit} />
               </div>
             ))}
           </Card>
@@ -156,6 +158,7 @@ export function AttendanceTab({ me, now, onRefresh }: { me: Me; now: number; onR
                     {a.siteUnlisted && a.siteCode === "UNLISTED" && <span className="reason">{t("site_to_confirm")}</span>}
                     {a.status === "rejected" && a.rejectReason && <span className="reason">{a.rejectReason}</span>}
                     {a.status === "verified" && a.coveredName && <span className="covered">{t("covered_for", { name: a.coveredName })}</span>}
+                    <PermitLink a={a} onOpen={onPermit} />
                   </div>
                   <div className="right">
                     <b>{a.checkoutMissed ? "—" : fmtMins(minutesWorked(a, now))}</b>

@@ -1,3 +1,4 @@
+import { PermitSheet } from "./PermitSheet";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { IoBanOutline, IoCalendar, IoCalendarOutline, IoHome, IoHomeOutline, IoPerson, IoPersonAddOutline, IoPersonOutline, IoRefresh, IoSwapHorizontal } from "react-icons/io5";
 import { api, type Attendance, type Me } from "../api";
@@ -53,6 +54,8 @@ export function Main({ mobile, onSignOut, joinIntent = false }: { mobile: string
   // The open day is kept for check-out: once it is submitted, `me.open` is gone but the summary still shows.
   const [flow, setFlow] = useState<{ kind: "in" } | { kind: "out"; open: Attendance } | { kind: "bank" } | null>(null);
   const [installOpen, setInstallOpen] = useState(false);
+  // One Day Work Permit open over the tabs (2026-12-21).
+  const [permitFor, setPermitFor] = useState<Attendance | null>(null);
   const [now, setNow] = useState(Date.now());
   const install = useInstall();
   useBack(() => setTab("home"), tab !== "home" && !flow);
@@ -202,9 +205,11 @@ export function Main({ mobile, onSignOut, joinIntent = false }: { mobile: string
           onCheckOut={() => open && setFlow({ kind: "out", open })}
           onAddBank={() => setFlow({ kind: "bank" })}
           onTab={setTab}
+          onPermit={setPermitFor}
         />
       )}
-      {tab === "attendance" && <AttendanceTab me={me} now={now} onRefresh={async () => !!(await reload())} />}
+      {tab === "attendance" && <AttendanceTab me={me} now={now} onRefresh={async () => !!(await reload())} onPermit={setPermitFor} />}
+      {permitFor && r && <PermitSheet a={permitFor} reliever={r} onClose={() => setPermitFor(null)} />}
       {tab === "profile" && <ProfileTab reliever={r} mobile={mobile} install={install} onInstall={() => void startInstall()} onSignOut={onSignOut} />}
 
       <nav className="tabbar">

@@ -317,5 +317,9 @@
   "done_today": "Done for today",
   "done_today_sub": "Checked out at {time} · you can check in again tomorrow",
   "done_today_sub_missed": "Day closed · you can check in again tomorrow",
-  "err_one_checkin": "You have already checked in today. Only one check-in is allowed in a day — if you checked out by mistake, ask the operations team to correct your check-out time."
+  "err_one_checkin": "You have already checked in today. Only one check-in is allowed in a day — if you checked out by mistake, ask the operations team to correct your check-out time.",
+  "work_permit": "Work permit",
+  "view_permit": "View permit",
+  "permit_print": "Print / Save PDF",
+  "permit_share": "Share"
 }

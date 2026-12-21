@@ -75,6 +75,13 @@ export type Attendance = {
   checkoutMissed?: boolean;
   /** The open day only: a full day in hours — checking out before it gets the early warning. */
   dutyHours?: number | null;
+  /** One Day Work Permit (2026-12-21): this day's job id, e.g. WP-ON093-211226. Missing on an older server. */
+  permitNo?: string | null;
+  /** The day's work for the permit (position / covered designation, else "On-call duty"). */
+  natureOfWork?: string | null;
+  /** Who in ops verified the day, and when (the permit's supervisor verification). */
+  verifiedBy?: string | null;
+  verifiedAt?: string | null;
 };
 
 export type MonthTotals = { month: string; days: number; minutes: number };

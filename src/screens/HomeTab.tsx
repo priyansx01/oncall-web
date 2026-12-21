@@ -1,6 +1,7 @@
+import { PermitLink } from "./PermitSheet";
 import { useMemo, useState } from "react";
 import { IoArrowForward, IoBusinessOutline, IoCheckmarkDone, IoChevronForward, IoDownloadOutline, IoLogOutOutline, IoTimeOutline, IoCalendarOutline, IoStatsChartOutline, IoWarningOutline } from "react-icons/io5";
-import type { Me } from "../api";
+import type { Attendance, Me } from "../api";
 import type { InstallState } from "../install";
 import { doneToday, earlyByMinutes, fmtDay, fmtMins, fmtTime, greeting, initials, minutesWorked, statusOf, totals } from "../lib";
 import { useLang } from "../i18n";
@@ -17,6 +18,7 @@ export function HomeTab({
   onCheckOut,
   onTab,
   onAddBank,
+  onPermit,
 }: {
   me: Me;
   now: number;
@@ -27,6 +29,7 @@ export function HomeTab({
   onTab: (t: Tab) => void;
   /** No bank account / cheque photo on file (paid on UPI before 2026-11-04). */
   onAddBank: () => void;
+  onPermit: (a: Attendance) => void;
 }) {
   const { t } = useLang();
   const r = me.reliever!;
@@ -102,6 +105,7 @@ export function HomeTab({
             <div className="clock-sub">
               {done.checkOutAt ? t("done_today_sub", { time: fmtTime(done.checkOutAt) }) : t("done_today_sub_missed")}
             </div>
+            <PermitLink a={done} onOpen={onPermit} />
           </div>
         </div>
       ) : (
@@ -144,6 +148,7 @@ export function HomeTab({
                 <IoTimeOutline size={16} /> {t("checked_in_at", { time: fmtTime(open.checkInAt) })}
               </div>
             </div>
+            <PermitLink a={open} onOpen={onPermit} />
           </Card>
         </section>
       )}

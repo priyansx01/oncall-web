@@ -2353,3 +2353,76 @@ button.menu-row:active {
   font-weight: 500;
   line-height: 1.4;
 }
+
+/* One Day Work Permit (2026-12-21): a full-screen sheet laid out like the paper format; prints alone on A4. */
+.permit-link {
+  display: block;
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary, #1d4ed8);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.permit-link b { font-weight: 700; letter-spacing: 0.2px; }
+.permit-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow-y: auto;
+  background: #f3f4f6;
+  padding: 0 0 32px;
+}
+.permit-actions {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+.permit-actions .grow { flex: 1; }
+.permit-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #111827;
+}
+.permit-doc {
+  margin: 12px;
+  padding: 20px 18px;
+  background: #fff;
+  color: #111827;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  font-size: 13.5px;
+}
+.permit-doc h1 { margin: 0 0 14px; text-align: center; font-size: 18px; letter-spacing: 1px; }
+.permit-doc h2 { margin: 18px 0 8px; font-size: 14px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }
+.permit-line { display: flex; gap: 8px; padding: 4px 0; }
+.permit-line span { flex: 0 0 46%; color: #4b5563; }
+.permit-line b { flex: 1; font-weight: 600; word-break: break-word; }
+.permit-safety { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.permit-small { margin: 6px 0 0; color: #4b5563; font-size: 12.5px; }
+.permit-blank { min-height: 36px; border-bottom: 1px dashed #d1d5db; margin: 0; }
+.permit-cancel { margin: 0 0 10px; padding: 8px 10px; border-radius: 8px; background: #fee2e2; color: #991b1b; font-weight: 600; text-align: center; }
+.permit-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.permit-table th, .permit-table td { border: 1px solid #d1d5db; padding: 8px 6px; text-align: left; height: 30px; }
+.permit-table th { background: #f9fafb; }
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body * { visibility: hidden; }
+  .permit-overlay, .permit-overlay * { visibility: visible; }
+  .permit-overlay { position: absolute; inset: 0; background: #fff; overflow: visible; padding: 0; }
+  .no-print { display: none !important; }
+  .permit-doc { margin: 0; border: 0; border-radius: 0; padding: 0; font-size: 12pt; }
+}
