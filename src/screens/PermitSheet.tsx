@@ -12,6 +12,8 @@ const dmy = (iso: string | null | undefined) => {
   const d = iso.slice(0, 10);
   return `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}`;
 };
+/** Masked Aadhaar for the permit (UIDAI: never print the full number) — the app only ever has the last 4 digits. */
+const maskedAadhaar = (last4: string | null | undefined) => (last4 && /^\d{4}$/.test(last4) ? `XXXX XXXX ${last4}` : null);
 const SAFETY = ["Safety Shoes", "Safety Helmet", "Safety Gloves", "Safety Goggles", "Reflective Jacket", "Other"];
 
 function Line({ label, value }: { label: string; value: string | null | undefined }) {
@@ -66,6 +68,7 @@ export function PermitSheet({ a, reliever, onClose }: { a: Attendance; reliever:
         <h2>Employee / Contractor Details</h2>
         <Line label="Name" value={reliever.name} />
         <Line label="Employee ID / Contractor ID" value={reliever.oncallCode} />
+        <Line label="Aadhaar No." value={maskedAadhaar(reliever.aadhaarLast4)} />
         <Line label="Department / Company" value="On-call reliever · I Smart Facitech" />
         <Line label="Contact Number" value={reliever.mobile} />
 
