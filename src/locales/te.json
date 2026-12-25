@@ -316,5 +316,9 @@
   "work_permit": "పని అనుమతి",
   "view_permit": "అనుమతి చూడండి",
   "permit_print": "ప్రింట్ / PDF సేవ్ చేయండి",
-  "permit_share": "షేర్ చేయండి"
+  "permit_share": "షేర్ చేయండి",
+  "permit_download": "PDF డౌన్‌లోడ్ చేయండి",
+  "permit_downloaded": "{name} డౌన్‌లోడ్ అయింది",
+  "permit_update_app": "అనుమతిని డౌన్‌లోడ్ చేయడానికి iSmart యాప్‌ను అప్‌డేట్ చేయండి",
+  "permit_download_failed": "PDF తయారు కాలేదు. మళ్ళీ ప్రయత్నించండి."
 }

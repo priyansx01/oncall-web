@@ -316,5 +316,9 @@
   "work_permit": "કામ પરમિટ",
   "view_permit": "પરમિટ જુઓ",
   "permit_print": "પ્રિન્ટ / PDF સેવ કરો",
-  "permit_share": "શેર કરો"
+  "permit_share": "શેર કરો",
+  "permit_download": "PDF ડાઉનલોડ કરો",
+  "permit_downloaded": "{name} ડાઉનલોડ થઈ ગયું",
+  "permit_update_app": "પરમિટ ડાઉનલોડ કરવા iSmart ઍપ અપડેટ કરો",
+  "permit_download_failed": "PDF બની શકી નહીં. ફરી પ્રયાસ કરો."
 }

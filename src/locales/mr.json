@@ -316,5 +316,9 @@
   "work_permit": "कामाचा परवाना",
   "view_permit": "परवाना पहा",
   "permit_print": "प्रिंट / PDF सेव्ह करा",
-  "permit_share": "शेअर करा"
+  "permit_share": "शेअर करा",
+  "permit_download": "PDF डाउनलोड करा",
+  "permit_downloaded": "{name} डाउनलोड झाले",
+  "permit_update_app": "परवाना डाउनलोड करण्यासाठी iSmart ॲप अपडेट करा",
+  "permit_download_failed": "PDF तयार झाली नाही. पुन्हा प्रयत्न करा."
 }

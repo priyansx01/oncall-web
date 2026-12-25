@@ -316,5 +316,9 @@
   "work_permit": "ജോലി പെർമിറ്റ്",
   "view_permit": "പെർമിറ്റ് കാണുക",
   "permit_print": "പ്രിന്റ് / PDF സേവ് ചെയ്യുക",
-  "permit_share": "ഷെയർ ചെയ്യുക"
+  "permit_share": "ഷെയർ ചെയ്യുക",
+  "permit_download": "PDF ഡൗൺലോഡ് ചെയ്യുക",
+  "permit_downloaded": "{name} ഡൗൺലോഡ് ചെയ്തു",
+  "permit_update_app": "പെർമിറ്റ് ഡൗൺലോഡ് ചെയ്യാൻ iSmart ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക",
+  "permit_download_failed": "PDF ഉണ്ടാക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക."
 }

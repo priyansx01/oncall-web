@@ -316,5 +316,9 @@
   "work_permit": "কামৰ পাৰমিট",
   "view_permit": "পাৰমিট চাওক",
   "permit_print": "প্ৰিণ্ট / PDF ছেভ কৰক",
-  "permit_share": "শ্বেয়াৰ কৰক"
+  "permit_share": "শ্বেয়াৰ কৰক",
+  "permit_download": "PDF ডাউনলোড কৰক",
+  "permit_downloaded": "{name} ডাউনলোড হ'ল",
+  "permit_update_app": "পাৰমিট ডাউনলোড কৰিবলৈ iSmart এপ আপডেট কৰক",
+  "permit_download_failed": "PDF বনাব পৰা নগ'ল। পুনৰ চেষ্টা কৰক।"
 }

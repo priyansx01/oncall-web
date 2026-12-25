@@ -321,5 +321,9 @@
   "work_permit": "Work permit",
   "view_permit": "View permit",
   "permit_print": "Print / Save PDF",
-  "permit_share": "Share"
+  "permit_share": "Share",
+  "permit_download": "Download PDF",
+  "permit_downloaded": "Downloaded {name}",
+  "permit_update_app": "Update the iSmart app to download the permit",
+  "permit_download_failed": "Couldn't make the PDF. Please try again."
 }

@@ -12,11 +12,19 @@ declare global {
 }
 
 const KEY = "oncall_app_shell";
+const CAPS_KEY = "oncall_app_caps";
 let shell: string | null = null;
+// What this app version can do for the page beyond the basics, from `&caps=pdf,..` (2026-12-25:
+// "pdf" = save / share a PDF the page made). Older apps send none, so the page knows to say "update".
+let caps: string[] = [];
 try {
-  const p = new URLSearchParams(location.search).get("app");
+  const q = new URLSearchParams(location.search);
+  const p = q.get("app");
   if (p) sessionStorage.setItem(KEY, p);
   shell = p ?? sessionStorage.getItem(KEY);
+  const c = q.get("caps");
+  if (p) sessionStorage.setItem(CAPS_KEY, c ?? "");
+  caps = (p ? c ?? "" : sessionStorage.getItem(CAPS_KEY) ?? "").split(",").filter(Boolean);
 } catch {
   /* storage blocked: the channel check below still works */
 }
@@ -33,6 +41,42 @@ export function notifyApp(type: AppMessage): void {
   } catch {
     /* not in the app */
   }
+}
+
+/** The app around the page can do `cap` (older app versions can't, and say nothing). */
+export function appCan(cap: "pdf"): boolean {
+  return caps.includes(cap) && typeof window.OncallApp !== "undefined";
+}
+
+/**
+ * Hands a PDF the page made to the app: "download" saves it (Android: Downloads, iPhone: the
+ * share sheet's Save to Files), "share" opens the share sheet. The app shows its own
+ * confirmation; this resolves when it answers (or after 30 s), so the button can stop spinning.
+ */
+export function savePdfInApp(name: string, base64: string, mode: "download" | "share"): Promise<"saved" | "shared" | "dismissed" | "failed"> {
+  const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = (outcome: "saved" | "shared" | "dismissed" | "failed") => {
+      if (done) return;
+      done = true;
+      window.removeEventListener("oncall-app-pdf", onReply);
+      clearTimeout(timer);
+      resolve(outcome);
+    };
+    const onReply = (e: Event) => {
+      const d = (e as CustomEvent<{ id?: string; outcome?: string }>).detail;
+      if (d?.id !== id) return;
+      finish(d.outcome === "shared" || d.outcome === "dismissed" || d.outcome === "failed" ? d.outcome : "saved");
+    };
+    const timer = setTimeout(() => finish("saved"), 30_000);
+    window.addEventListener("oncall-app-pdf", onReply);
+    try {
+      window.OncallApp?.postMessage(JSON.stringify({ type: "save_pdf", id, mode, name, data: base64 }));
+    } catch {
+      finish("failed");
+    }
+  });
 }
 
 // Back button: the newest open thing (sheet, camera, flow, tab) closes first; with nothing

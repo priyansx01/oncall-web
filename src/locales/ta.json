@@ -316,5 +316,9 @@
   "work_permit": "பணி அனுமதி",
   "view_permit": "அனுமதியைப் பார்க்க",
   "permit_print": "அச்சிடு / PDF சேமி",
-  "permit_share": "பகிர்"
+  "permit_share": "பகிர்",
+  "permit_download": "PDF பதிவிறக்கு",
+  "permit_downloaded": "{name} பதிவிறக்கப்பட்டது",
+  "permit_update_app": "அனுமதியைப் பதிவிறக்க iSmart செயலியைப் புதுப்பிக்கவும்",
+  "permit_download_failed": "PDF உருவாக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
 }

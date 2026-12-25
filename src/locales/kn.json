@@ -316,5 +316,9 @@
   "work_permit": "ಕೆಲಸದ ಪರವಾನಗಿ",
   "view_permit": "ಪರವಾನಗಿ ನೋಡಿ",
   "permit_print": "ಪ್ರಿಂಟ್ / PDF ಉಳಿಸಿ",
-  "permit_share": "ಹಂಚಿಕೊಳ್ಳಿ"
+  "permit_share": "ಹಂಚಿಕೊಳ್ಳಿ",
+  "permit_download": "PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+  "permit_downloaded": "{name} ಡೌನ್‌ಲೋಡ್ ಆಯಿತು",
+  "permit_update_app": "ಪರವಾನಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು iSmart ಆ್ಯಪ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ",
+  "permit_download_failed": "PDF ತಯಾರಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 }

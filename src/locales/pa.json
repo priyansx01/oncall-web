@@ -316,5 +316,9 @@
   "work_permit": "ਕੰਮ ਪਰਮਿਟ",
   "view_permit": "ਪਰਮਿਟ ਵੇਖੋ",
   "permit_print": "ਪ੍ਰਿੰਟ / PDF ਸੇਵ ਕਰੋ",
-  "permit_share": "ਸਾਂਝਾ ਕਰੋ"
+  "permit_share": "ਸਾਂਝਾ ਕਰੋ",
+  "permit_download": "PDF ਡਾਊਨਲੋਡ ਕਰੋ",
+  "permit_downloaded": "{name} ਡਾਊਨਲੋਡ ਹੋ ਗਿਆ",
+  "permit_update_app": "ਪਰਮਿਟ ਡਾਊਨਲੋਡ ਕਰਨ ਲਈ iSmart ਐਪ ਅੱਪਡੇਟ ਕਰੋ",
+  "permit_download_failed": "PDF ਨਹੀਂ ਬਣ ਸਕੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
 }

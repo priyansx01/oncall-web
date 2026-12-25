@@ -321,5 +321,9 @@
   "work_permit": "कार्य परमिट",
   "view_permit": "परमिट देखें",
   "permit_print": "प्रिंट / PDF सेव करें",
-  "permit_share": "शेयर करें"
+  "permit_share": "शेयर करें",
+  "permit_download": "PDF डाउनलोड करें",
+  "permit_downloaded": "{name} डाउनलोड हो गया",
+  "permit_update_app": "परमिट डाउनलोड करने के लिए iSmart ऐप अपडेट करें",
+  "permit_download_failed": "PDF नहीं बन पाया। फिर से कोशिश करें।"
 }

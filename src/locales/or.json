@@ -316,5 +316,9 @@
   "work_permit": "କାମ ଅନୁମତି ପତ୍ର",
   "view_permit": "ଅନୁମତି ପତ୍ର ଦେଖନ୍ତୁ",
   "permit_print": "ପ୍ରିଣ୍ଟ / PDF ସେଭ୍ କରନ୍ତୁ",
-  "permit_share": "ସେୟାର କରନ୍ତୁ"
+  "permit_share": "ସେୟାର କରନ୍ତୁ",
+  "permit_download": "PDF ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
+  "permit_downloaded": "{name} ଡାଉନଲୋଡ୍ ହେଲା",
+  "permit_update_app": "ଅନୁମତି ପତ୍ର ଡାଉନଲୋଡ୍ କରିବାକୁ iSmart ଆପ୍ ଅପଡେଟ୍ କରନ୍ତୁ",
+  "permit_download_failed": "PDF ତିଆରି ହୋଇପାରିଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
 }

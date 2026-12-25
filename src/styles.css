@@ -2386,9 +2386,38 @@ button.menu-row:active {
   border-bottom: 1px solid #e5e7eb;
 }
 .permit-actions .grow { flex: 1; }
+/* Long languages (Malayalam, Telugu, …) wrap inside the button instead of pushing it off screen. */
+.permit-actions .btn { flex: 0 1 auto; min-width: 0; padding-top: 4px; padding-bottom: 4px; }
+.permit-actions .btn span { line-height: 1.15; text-align: center; }
+.permit-actions .btn svg { flex: 0 0 auto; }
+/* Narrow phones: Share becomes icon-only (its label stays for screen readers). With the
+   browser's Print button there is less room, so that bar switches earlier. */
+@media (max-width: 389px) {
+  .permit-actions.has-print { gap: 6px; }
+  .permit-actions.has-print .btn.secondary span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 339px) {
+  .permit-actions { gap: 6px; }
+  .permit-actions .btn.secondary span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
 .permit-close {
   display: grid;
   place-items: center;
+  flex: 0 0 36px;
   width: 36px;
   height: 36px;
   border: 0;
@@ -2417,6 +2446,33 @@ button.menu-row:active {
 .permit-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .permit-table th, .permit-table td { border: 1px solid #d1d5db; padding: 8px 6px; text-align: left; height: 30px; }
 .permit-table th { background: #f9fafb; }
+/* Download / share confirmation: a small toast above the bottom edge (2026-12-25). */
+.permit-note {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 61;
+  margin: 0 auto;
+  max-width: 420px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.22);
+  animation: permit-note-in 0.22s ease-out;
+}
+.permit-note.ok { background: #065f46; }
+.permit-note.warn { background: #92400e; }
+@keyframes permit-note-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .permit-note { animation: none; }
+}
 
 @media print {
   @page { size: A4; margin: 14mm; }
