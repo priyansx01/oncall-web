@@ -17,6 +17,12 @@ const MUTED: Rgb = [75, 85, 99];
 const RULE: Rgb = [229, 231, 235];
 const GRID: Rgb = [209, 213, 219];
 
+/**
+ * Sign-off rows renamed in the downloaded PDF only (2026-12-26: the Operation Executive signs
+ * where the paper format has the Safety Officer). The permit screen and HR web keep the format.
+ */
+const PDF_SIGNER: Record<string, string> = { "Safety Officer": "Operation Executive" };
+
 /** The permit PDF as a binary string (one byte per char code). */
 export function permitPdf(a: Attendance, reliever: Reliever, now = new Date()): string {
   const m = permitModel(a, reliever);
@@ -112,7 +118,7 @@ export function permitPdf(a: Attendance, reliever: Reliever, now = new Date()): 
     const h = Math.max(26, names.length * 12.5 + 13.5);
     need(h);
     // Every cell as WinAnsi lines (wrap already returns WinAnsi).
-    const texts = [[toWinAnsi(r.designation)], names, [], [toWinAnsi(r.date)]];
+    const texts = [[toWinAnsi(PDF_SIGNER[r.designation] ?? r.designation)], names, [], [toWinAnsi(r.date)]];
     texts.forEach((lines, i) => {
       doc.rect(cell(M, i), y, cols[i], h, { stroke: GRID });
       lines.forEach((l, k) => doc.textWin(cell(M, i) + 6, y + 16.5 + k * 12.5, l, { size: 10, color: INK }));
